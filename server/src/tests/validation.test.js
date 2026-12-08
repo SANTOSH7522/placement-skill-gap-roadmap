@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateRoadmapRequest} from '../engine/roadmapEngine.js';
+const good={role:'Software Developer (SDE)',tier:'Mid-Size Product / Startup',ratings:{dsa:1,core_cs:2,dev_stack:3,projects_git:4,aptitude_comm:5,mock_interview:6},weeklyHours:15,targetDate:'2027-02-01',completedSkillIds:[]};
+test('accepts complete valid request',()=>assert.equal(validateRoadmapRequest(good).valid,true));
+test('returns clear field-level issues for invalid request',()=>{const x=validateRoadmapRequest({...good,role:'x',weeklyHours:99,targetDate:'tomorrow',ratings:{...good.ratings,dsa:null}});assert.equal(x.valid,false);assert.ok(x.errors.role);assert.ok(x.errors.weeklyHours);assert.ok(x.errors.targetDate);assert.ok(x.errors['ratings.dsa']);});

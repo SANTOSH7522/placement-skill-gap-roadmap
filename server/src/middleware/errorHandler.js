@@ -1,0 +1,1 @@
+export function errorHandler(err,req,res,next){if(res.headersSent)return next(err);const status=err.status||500;const body={success:false,message:status<500?err.message:'An unexpected server error occurred.'};if(err.details)body.errors=err.details;res.status(status).json(body);}

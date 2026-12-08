@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+client/node_modules/
+client/dist/
+server/node_modules/
+server/data/local-roadmaps.json*
+server/data/student-entities.json*
+coverage/
+build/
+dist/
+.DS_Store
+*.log

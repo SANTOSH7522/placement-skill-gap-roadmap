@@ -1,0 +1,2 @@
+import {getAdvice} from '../services/ai.service.js';
+export async function advise(req,res,next){try{const data=req.body;if(!data||!Array.isArray(data.prioritySkills)||typeof data.role!=='string'||typeof data.readinessScore!=='number')return res.status(400).json({success:false,message:'A generated roadmap is required to personalize advice.'});const advice=await getAdvice(data);res.json(advice);}catch(e){next(e);}}

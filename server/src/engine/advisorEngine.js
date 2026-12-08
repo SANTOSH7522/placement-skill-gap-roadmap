@@ -1,0 +1,10 @@
+export function createFallbackAdvice(data){
+ const gaps=(data.prioritySkills||[]).slice(0,3);const actionText=gaps.length?gaps.map(s=>`Spend a focused block on ${s.name}: close its ${s.gap} point gap with about ${s.hoursNeeded} hours of deliberate practice.`):['Maintain your strongest skills with a short weekly review.','Complete one timed mock interview and reflect on the result.','Keep your project portfolio current and ready to discuss.'];
+ const prompts=({
+ 'Software Developer (SDE)':['Explain the time and space complexity of a solution to a sliding-window problem.','How would you design an API for a feature you built, and how would you test its edge cases?','Describe a deadlock and one way to prevent or resolve it.'],
+ 'Full-Stack Web Developer':['Walk through a browser request from UI event to database response.','How would you secure authentication and validate user input in a web application?','Describe a project tradeoff you made and how you measured its impact.'],
+ 'Data & Analytics Engineer':['How would you investigate a sudden drop in a key business metric?','Explain how you would validate a data pipeline and handle missing values.','Write a SQL approach to find the second highest value per group.'],
+ 'QA & Automation Engineer':['How do you choose which tests to automate in a regression suite?','Describe how you would isolate a flaky end-to-end test.','How would you test an API when requirements are incomplete?']
+ })[data.role]||[];
+ return {mode:'rule-engine-fallback',headline:gaps.length?`Focus next on ${gaps[0].shortName}; your current readiness is ${data.readinessScore}%.`:`You have no remaining benchmark gaps. Protect your readiness with regular interview practice.`,topFocusActions:actionText,weeklyExecutionTip:data.fitsWithinTimeline?`Plan up to ${data.weeklyHours} hours this week. Keep the first block for the highest-priority gap and reserve a final session for review.`:`Your timeline is over capacity by ${data.hoursShortfall} hours. ${data.timelineTradeoffAdvice}`,mockInterviewPrompts:prompts};
+}
